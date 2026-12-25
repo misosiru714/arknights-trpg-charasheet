@@ -34,7 +34,7 @@ main.wide{max-width:1320px}.wide .pic{max-height:400px}
 <p><label for="who">キャラクター</label><select id="who"></select> <button id="new">新規作成</button> <button id="dup">複製</button> <button id="del">削除</button></p>
 <h2>基礎情報</h2><div class="g" id="base"></div>
 <div id="rolebox"></div><h2>能力値</h2><button id="roll">ダイスを振る</button> <span id="choose"></span><div class="x"><table id="st"></table></div>
-<h2>状態</h2><div class="g" id="cond"></div><div id="bar"></div><p><button data-inf="-5">理性回復剤 −5</button> <button data-inf="-10">鉱石病抑制剤 −10</button> <button data-inf="-3">1日経過 −3</button> <button data-inf="d">簡易抑制剤（医療）1d2+1低下</button> <button data-inf="+1">侵食度 +1</button></p><div id="infmsg" role="status"></div><div id="der"></div>
+<h2>状態</h2><div class="g" id="cond"></div><div id="bar"></div><p><button data-inf="-5">理性回復剤 −5</button> <button data-inf="-10">鉱石病抑制剤 −10</button> <button data-inf="-3">1日経過 −3</button> <button data-inf="d">簡易抑制剤（医療）1d2+1低下</button> <button data-inf="+1">侵食度 +1</button></p><div id="infmsg" role="status"></div><p><button data-rc="1">応急手当 +1</button> <button data-rc="2">救命治療・医療アーツ +2</button> <button data-rcm="1">医療の特例 −1</button> <button data-rcm="2">医療の特例 −2</button></p><div id="der"></div>
 <h2>技能</h2><div id="lim"></div><div id="rollout" role="status"></div><div class="x"><table id="sk"></table></div>
 <h2>鉱石病判定・急性症状</h2><p><label>「状態」の侵食度を、上昇後の値として使うよ</label></p><div class="g" id="ol"></div><p><button id="olroll">鉱石病判定を振る</button> <button id="acute">急性症状を振る</button></p><div id="olout" role="status"></div>
 <h2>プロファイル</h2><div id="pfbox"></div><h2>ボイス</h2><div id="vobox"></div><h2>セッション履歴</h2><div id="sesbox"></div>
@@ -72,7 +72,7 @@ function calc(){
  const r=S.role,i=ROLES.indexOf(r),inf=n('inf'),d=[21,41,61,81].filter(x=>inf>=x).length;if((S.peak||0)<d)S.peak=d;
  const max=HP[i]+n('hpmod'),cur=S.hp===undefined||S.hp===''?max:n('hp');
  const mid={3:2,4:2,5:3,6:3,7:4,8:5,9:6,10:6}[Math.min(10,Math.max(3,max))];
- const health=cur<=0?'瀕死':cur==1||(cur==2&&max>=8)?'重症':cur<=mid?'中等症':'健康';
+ const health=cur<=0?(n('rc')>=max?'死亡':'瀕死'):cur==1||(cur==2&&max>=8)?'重症':cur<=mid?'中等症':'健康';
  const hurt=S.stage=='継続探索'?{中等症:1,重症:2}[health]||0:0;
  const rk=k=>rank(stat(k),ST.find(x=>x[0]==k)[6]);
  const dice={'0C移動マス':rk('mob'),物理攻撃:rk('com'),物理防御:[1,2,2,3,4][rk('life')],アーツ攻撃:rk('art')+d,アーツ防御:[1,2,2,3,4][rk('life')]};
@@ -119,7 +119,7 @@ function draw(){
  $('#choose').textContent=(c.r=='重装'?`役職補正：4つから2つ選んで+10（選択中 ${cnt}/2）　`:'')+'自動で反映：'+RD[c.r];
  $('#rolebox').innerHTML=`<div class="g2"><div><b>${c.r}</b>　攻撃範囲（右向き）${grid(RG[c.r])}<p>装備：${RT[c.r][0]}</p><p>特性：${RT[c.r][1]}</p></div>${radar()}</div>`;
  $('#st').innerHTML='<tr><th>能力<th>出目<th>修正<th>役職補正<th>合計<th>評価'+ST.map(([k,l,q,,,,t])=>`<tr><td>${c.r=='重装'&&['pr','ar','com','plan'].includes(k)?`<input type="checkbox" data-k="c_${k}" ${S['c_'+k]?'checked':''} ${!S['c_'+k]&&cnt>=2?'disabled':''}>`:''}${l}<td>${q?inp('r_'+k,'number'):'自動'}<td>${inp('m_'+k,'number')}<td>${c.r=='重装'&&S['c_'+k]&&['pr','ar','com','plan'].includes(k)?'+10':''}<td><b class="v">${stat(k)}</b><td>${t?RANK[rank(stat(k),t)]:''}`).join('');
- $('#cond').innerHTML=field('侵食度',inp('inf','number'))+field(`ヘルス現在値（最大${c.max}）`,inp('hp','number',c.max))+field('最大ヘルス修正',inp('hpmod','number'))+field('探索',sel('stage',['初回探索','継続探索']))+field('獲得した経験値（手動）',inp('exp','number'))+field('経験値の数え方（履歴の合計 '+sesSum()+'）',sel('xpm',['両方','手動入力','セッション履歴']))+field('急性症状',sel('ac',['なし','末梢神経障害','内臓機能不全','脳神経障害']));
+ $('#cond').innerHTML=field('侵食度',inp('inf','number'))+field(`ヘルス現在値（最大${c.max}）`,inp('hp','number',c.max))+field('最大ヘルス修正',inp('hpmod','number'))+field('探索',sel('stage',['初回探索','継続探索']))+field('獲得した経験値（手動）',inp('exp','number'))+field('経験値の数え方（履歴の合計 '+sesSum()+'）',sel('xpm',['両方','手動入力','セッション履歴']))+field('急性症状',sel('ac',['なし','末梢神経障害','内臓機能不全','脳神経障害']))+field('回復上限の使用量（最大'+c.max+'）',inp('rc','number'))+field('自然治癒の端数',sel('rnd',['切り上げ','切り捨て']));
  $('#bar').innerHTML=STG.map((s,i)=>`<span class="${i==c.d?'on':''}">${s}</span>`).join('');
  const trait={先鋒:'コスト回復量+1',術師:'アーツ技能の侵食度上昇を軽減',特殊:'毎ターン攻撃のC消費が0から始まる',補助:'攻撃成功で特殊効果。アーツ技能の侵食度上昇を軽減',医療:'ヘルス回復のC消費が毎ターン0から始まる'}[c.r]||'';
  const hu=['中等症','重症'].includes(c.health);
@@ -136,7 +136,7 @@ document.addEventListener('change',e=>{const t=e.target,k=t.dataset.k;if(!k)retu
  if(k=='role'){delete S.opt;delete S.hp}keep();setTimeout(draw)});
 $('#roll').onclick=()=>{ST.forEach(([k,,q,f,m,a])=>{if(!q)return;let s=0;for(let i=0;i<q;i++)s+=1+Math.floor(Math.random()*f);S['r_'+k]=s*m+a});keep();draw()};
 async function out(text,done){$('#io').value=text;try{await navigator.clipboard.writeText(text);$('#msg').textContent=done}catch(e){$('#io').select();$('#msg').textContent='下の欄を選択してコピーしてね'}}
-function komaJSON(x){const hs=withS(x,()=>{const q=calc();return{cur:q.cur,max:q.max,health:q.health,stage:S.stage,inf:n('inf'),ac:S.ac}});
+function komaJSON(x){const hs=withS(x,()=>{const q=calc();return{cur:q.cur,max:q.max,health:q.health,stage:S.stage,inf:n('inf'),ac:S.ac,rc:n('rc')}});
  return withS({...x,hp:'',stage:'初回探索'},()=>{const c=calc(),K=SK.map(q=>({q,k:skill(q,c)})),L=[],sec=(t,a)=>{if(a.length)L.push('###'+t,...a)},cat=t=>K.filter(r=>r.q[0]==t&&r.k.v>0),
   lab=r=>r.q[0]=='武装'&&S['nm_'+r.q[1]]?'武装：'+S['nm_'+r.q[1]]:r.k.name,v0=k=>stat(k),pf=S.pf||{};
   sec('ステータス',['life','com','mob','plan','art'].map(k=>`AD<=${v0(k)} 【${ST.find(y=>y[0]==k)[1]}】`));
@@ -154,7 +154,7 @@ function komaJSON(x){const hs=withS(x,()=>{const q=calc();return{cur:q.cur,max:q
   const cmd=L.join('\n')+`\n\n\n\n=========================\n↑ チャットパレットはここまで ↑\n=========================\n###代入式\n\n//HEA=({中等症/重症}*${c.r=='前衛'?5:10})-{JB}\n//DB={ダイス補正}\n\n//JB={判定値補正}\n//ER=(({侵食度}-1)/20F*10)\n//ERD=(({侵食度}-1)/20F)\n//JOB=FALSE\n//対話B={侵食度}/61F/100U*30+{侵食度}/81F/100U*10\n//狡猾B={侵食度}/61F/100U*20\n//威圧B={侵食度}/61F/100U*30+{侵食度}/81F/100U*10\n//侵食度補正=(((({侵食度}-1)/20F)*10)-(((({侵食度}-1)/80F)*10)))\n//地学B=({侵食度}/21F/100U*10+{侵食度}/41F/100U*10+{侵食度}/61F/100U*10+{侵食度}/81F/100U*69)\n`;
   const memo=`PL：${S.pl||''}\nCN：${S.code||''}\n役職：${c.r}\n中等症   ${rg(sev+1,mid)},　重症       ${rg(1,sev)}\n移動力　${c.dice['0C移動マス']}\n物理攻撃　${c.dice.物理攻撃}\n物理防御　${c.dice.物理防御}\nアーツ攻撃　${c.dice.アーツ攻撃-c.d} + 侵食度補正${c.d}\nアーツ防御　${c.dice.アーツ防御}`;
   return{kind:'character',data:{name:S.code||S.name||'名無し',memo,initiative:v0('mob'),externalUrl:'',iconUrl:'',x:0,y:0,angle:0,width:13,height:13,active:true,secret:false,invisible:false,hideStatus:false,color:'',commands:cmd,
-   status:[{label:'ヘルス',value:hs.cur,max:hs.max},{label:'回復上限',value:0,max:hs.max},{label:'侵食度',value:hs.inf,max:99},{label:'中等症/重症',value:hurt,max:2},{label:'増悪/中毒',value:ac,max:2}],
+   status:[{label:'ヘルス',value:hs.cur,max:hs.max},{label:'回復上限',value:Math.min(hs.rc,hs.max),max:hs.max},{label:'侵食度',value:hs.inf,max:99},{label:'中等症/重症',value:hurt,max:2},{label:'増悪/中毒',value:ac,max:2}],
    params:[{label:'ダイス補正',value:'0'},{label:'判定値補正',value:'0'},...[['pr','物理耐性'],['ar','アーツ耐性'],['life','生理的耐性'],['com','戦闘技術'],['mob','戦場機動'],['plan','戦術立案'],['art','アーツ適正']].map(([k,l])=>({label:l,value:String(v0(k))}))],faces:[]}}})}
 $('#koma').onclick=()=>out(JSON.stringify(komaJSON(S)),'コピーしたよ。ココフォリアの盤面に貼り付けてね');
 $('#save').onclick=()=>out(JSON.stringify(S),'保存データをコピーしたよ');
@@ -183,10 +183,11 @@ document.addEventListener('click',e=>{const k=e.target.dataset?.roll;if(!k)retur
 document.addEventListener('change',e=>{if(e.target.id!='img'||!e.target.files[0])return;const im=new Image(),u=URL.createObjectURL(e.target.files[0]);
  im.onload=()=>{const z=Math.min(1,480/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*z;cv.height=im.height*z;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);S.img=cv.toDataURL('image/webp',.8);URL.revokeObjectURL(u);keep();draw()};im.src=u});
 const dd=q=>1+Math.floor(Math.random()*q);
-function bump(v,msg){const a=n('inf'),fl=[0,21,41,61,81][S.peak||0],b=v<0?Math.max(Math.min(a,fl),a+v):Math.min(100,a+v);S.inf=b;keep();draw();return`${msg}（侵食度 ${a}→${b}${v<0&&a+v<fl?'：病期は戻らないので'+fl+'が下限':''}）`}
+function bump(v,msg){const a=n('inf'),fl=[0,21,41,61,81][S.peak||0],b=v<0?Math.max(Math.min(a,fl),a+v):Math.min(100,a+v);S.inf=b;keep();draw();return`${msg}（侵食度 ${a}→${b}${v<0&&fl>0&&a+v<fl?'：病期は戻らないので'+fl+'が下限':''}）`}
 document.addEventListener('click',e=>{const t=e.target,k=t.dataset?.sk,iv=t.dataset?.inf;
- if(iv){let m;if(iv=='d')m=bump(-(dd(2)+1),'簡易鉱石病抑制剤');else if(iv=='-3'){S.rz=0;m=bump(-3,'1日経過');S.kb_d=S.inf;keep();draw()}
+ if(iv){let m;if(iv=='d')m=bump(-(dd(2)+1),'簡易鉱石病抑制剤');else if(iv=='-3'){S.rz=0;m=bump(-3,'1日経過');S.kb_d=S.inf;const q=calc(),g=q.health=='死亡'?0:Math.min(q.max-q.cur,(S.rnd=='切り捨て'?Math.floor:Math.ceil)(q.max*0.2));if(g>0)S.hp=String(q.cur+g);S.rc='0';m+=`／自然治癒 ヘルス+${Math.max(0,g)}・回復上限の使用量をリセット`;keep();draw()}
   else if(iv=='-5'){S.rz=(S.rz||0)+1;m=bump(-5,'理性回復剤'+(S.rz>=3?'：1日に3回以上使用したので「増悪：精神症状」を発症':`（今日${S.rz}回目）`))}else m=bump(+iv,iv=='-10'?'鉱石病抑制剤':'侵食度上昇');$('#infmsg').textContent=m;return}
+ if(t.dataset.rc!==undefined){$('#infmsg').textContent=healRc(+t.dataset.rc);return}if(t.dataset.rcm!==undefined){$('#infmsg').textContent=medSp(+t.dataset.rcm);return}
  if(!k)return;const c=calc(),x=SK.find(q=>q[1]==k),sk=skill(x,c),v=sk.v,r=dd(100),cr=r<=10&&r<=v,er=r>=91&&r>v;let up=0;
  if(x[0]=='アーツ'){if(cr&&c.r!='術師'&&c.r!='補助')up+=1;if(er)up+=c.r=='術師'?(r<=95?0:dd(3)):c.r=='補助'?dd(3):dd(6);if(c.health=='中等症')up+=dd(3);if(c.health=='重症')up+=dd(6)}
  $('#rollout').textContent=`【${sk.name}】目標値 ${v}／出目 ${r} → ${cr?'クリティカル':er?'エラー':r<=v?'成功':'失敗'}`+(up?'　'+bump(up,'アーツ使用'):'')+(x[0]=='アーツ'&&n('inf')>=81?(()=>{const z=dd(100),i=n('inf');return`　昇華判定：出目 ${z}（侵食度 ${i}）→ ${z>=i?'昇華（死亡）':'生存'}`})():'')});
@@ -208,7 +209,7 @@ function drawView(){const c=calc(),nm=S.code||S.name||'名無し',sk=SK.map(x=>s
  cols=wide?[[P.st],[P.sk,P.dice],[P.role,P.memo]]:[[P.st,P.dice],[P.sk,P.role,P.memo]];
  $('#view').innerHTML=`<div class="hd">${S.img?`<img class="pic" src="${S.img}" alt="${esc(nm)}">`:''}<div><h2 class="vt">${esc(nm)}</h2>${S.name?`<div class="sub">${esc(S.name)}</div>`:''}<dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
  <p><button data-edit="${I}">編集する</button> <button data-koma>ココフォリアのコマをコピー</button> <button data-back>一覧へ</button></p><div id="vmsg" role="status"></div></div></div>
- <section class="pn" style="margin-top:14px"><h3>コンディション</h3><div class="cond"><div class="stg">${STG.map((x,i)=>`<span class="${i==c.d?'on':''}">${x.replace('デッドオアアライブ','デッドオア<wbr>アライブ')}</span>`).join('')}</div><div><p style="margin:0 0 6px">侵食度 <b>${n('inf')}</b>　ヘルス <b>${c.cur}/${c.max}</b>（${c.health}）</p><div class="hp"><i style="width:${pct}%"></i></div></div></div></section>
+ <section class="pn" style="margin-top:14px"><h3>コンディション</h3><div class="cond"><div class="stg">${STG.map((x,i)=>`<span class="${i==c.d?'on':''}">${x.replace('デッドオアアライブ','デッドオア<wbr>アライブ')}</span>`).join('')}</div><div><p style="margin:0 0 6px">侵食度 <b>${n('inf')}</b>　ヘルス <b>${c.cur}/${c.max}</b>（${c.health}）　回復上限 <b>${n('rc')}/${c.max}</b></p><div class="hp"><i style="width:${pct}%"></i></div></div></div></section>
  <div class="vg">${cols.map(cl=>`<div class="cl">${cl.join('')}</div>`).join('')}</div>${extraView()}`}
 document.addEventListener('click',e=>{const d=(e.target.closest?.('button')||e.target).dataset||{};
  if(d.m)show(d.m);else if(d.wide!==undefined)setWide(!wide);else if(d.open!==undefined){go(+d.open);show('view')}else if(d.edit!==undefined){go(+d.edit);show('edit')}
@@ -328,5 +329,8 @@ $('#drv-list').onclick=async e=>{const t=e.target,d=t.dataset||{};if(d.drvforce!
  try{dm('読み込み中…');const buf=await(await DRV.api(API+'/'+d.drvid+'?alt=media')).arrayBuffer();const k=await importK(buf,d.rep!==undefined);$('#drv-list').innerHTML='';dm(k+'人を'+(d.rep!==undefined?'置き換えで':'追加で')+'読み込んだよ');if(d.rep===undefined)DRV.setSt({});}catch(err){dm(err.message)}};
 if(!DRV.ok){['drv-login','drv-save','drv-load'].forEach(i=>$('#'+i).disabled=true);dm('https のページか localhost で開いたときだけ使えるよ（ファイルを直接開いた場合は使えないよ）')}
 else if(GDRIVE_CLIENT_ID)DRV.loadGis().catch(()=>{});
+function healRc(a){const c=calc(),room=Math.max(0,c.max-n('rc')),cnt=Math.min(a,room),g=Math.min(cnt,Math.max(0,c.max-c.cur));S.rc=String(n('rc')+cnt);if(g>0)S.hp=String(c.cur+g);keep();draw();
+ return`回復 ${a}：ヘルス+${g}（${c.cur}→${c.cur+g}）／回復上限 ${n('rc')}/${c.max}`+(cnt<a?'　回復上限に達したので、これ以上は回復できないよ':'')}
+function medSp(a){if(S.role!='医療')return'この特例は医療だけが使えるよ';const b=n('rc');if(b<=0)return'回復上限の使用量は、もう0だよ';const r=Math.max(0,b-a);S.rc=String(r);keep();draw();return`医療の特例：このキャラの回復上限 ${b}→${r}（戦闘中1ラウンドに1度。ヘルス回復の代わりに行う）`}
 setWide(wide);draw();show('list');
 </script></html>
