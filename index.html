@@ -1,0 +1,332 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>アークナイツTRPG キャラクターシート</title>
+<meta name="claude:search" content="アークナイツTRPGのキャラクターシート。役職、能力値、技能、侵食度を入力すると自動計算し、ココフォリア用のキャラコマを出力できる。">
+<style>
+:root{--bg:#f3f4f5;--p:#fff;--t:#20252b;--s:#69727d;--l:#d5d9de;--a:#ffc000;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#25292e;--p:#30353b;--t:#eceef0;--s:#a5adb7;--l:#474e57;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#25292e;--p:#30353b;--t:#eceef0;--s:#a5adb7;--l:#474e57;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:14px/1.6 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:16px}h1{font-size:20px;border-left:8px solid var(--a);padding-left:10px}
+h2{font-size:16px;border-bottom:2px solid var(--a);margin:26px 0 8px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}label{display:block;color:var(--s);font-size:12px}
+input,select,textarea,button{font:inherit;color:var(--t);background:var(--p);border:1px solid var(--l);border-radius:3px;padding:4px 6px;max-width:100%}
+.g input,.g select,textarea{width:100%}button{cursor:pointer;border-bottom:3px solid var(--a)}
+.x{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--p)}td,th{border-bottom:1px solid var(--l);padding:3px 6px;text-align:left;white-space:nowrap}
+td input[type=number]{width:62px}b.v{font-size:17px}.w{color:#d9480f;font-weight:700}
+#bar{display:flex;gap:2px;margin:8px 0}#bar span{flex:1;text-align:center;font-size:11px;padding:4px 0;border-bottom:6px solid var(--l)}#bar span.on{border-color:var(--a);font-weight:700}
+.rg{display:inline-grid;gap:2px;vertical-align:middle}.rg i{width:20px;height:20px;border:1px solid var(--l)}.rg i.x{background:var(--a)}.rg i.s{background:var(--a);outline:2px solid var(--t)}.g2{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+[hidden]{display:none!important}nav{margin:8px 0}#nav button.on{border-bottom-color:var(--t);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}.card{background:var(--p);border:1px solid var(--l);border-top:4px solid var(--a);padding:8px;font-size:13px}.card.cur{outline:2px solid var(--t)}
+.pt{aspect-ratio:3/4;background:var(--bg);display:grid;place-items:center;color:var(--s);overflow:hidden;margin-bottom:6px}.pt img{width:100%;height:100%;object-fit:cover}
+.vw{display:flex;flex-wrap:wrap;gap:16px}.vw>div{flex:1 1 280px}.vt{border-left:6px solid var(--a);border-bottom:0;padding-left:8px;font-size:20px}.ch{display:inline-block;background:var(--p);border:1px solid var(--l);padding:1px 8px;margin:2px;border-radius:3px}
+.hd{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}.hd>div{flex:1 1 260px}.pic{max-height:260px;max-width:100%;border:1px solid var(--l);background:var(--p)}.sub{color:var(--s)}.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:10px 0}.kv dt{color:var(--s)}.kv dd{margin:0}
+.vg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:14px}.pn{background:var(--p);border:1px solid var(--l);padding:12px}.pn h3{font-size:14px;margin:0 0 8px;border-left:4px solid var(--a);padding-left:8px}
+.sr{display:grid;grid-template-columns:1fr auto 3.5em;gap:2px 8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--l)}.sr em{font-style:normal;color:var(--s);font-size:12px}.sr i{grid-column:1/-1;height:4px;background:var(--a)}
+.hp{height:8px;background:var(--l)}.hp i{display:block;height:100%;background:var(--a)}.stg{display:flex;gap:2px;margin:4px 0 8px}.stg span{flex:1;text-align:center;font-size:11px;padding:4px 0;border-bottom:6px solid var(--l)}.stg span.on{border-color:var(--a);font-weight:700}
+.vg{align-items:start}.cl{display:grid;gap:12px;min-width:0;align-content:start}.cond{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 28px;align-items:center}
+.stg span{word-break:keep-all}.sr em:empty::before{content:'\00a0'}
+main.wide{max-width:1320px}.wide .pic{max-height:400px}
+.fm{white-space:pre-wrap}.bar{background:#111;color:#fff;outline:1px solid var(--l);margin:14px 0 6px;padding:2px 8px;font-size:14px;font-weight:400}.bd{text-emphasis:filled dot}details.pn summary{cursor:pointer;font-weight:700;margin-bottom:6px}.g1{display:grid;gap:8px}.g1 input,.g1 textarea{width:100%}
+</style><main>
+<h1>アークナイツTRPG キャラクターシート</h1>
+<nav id="nav"><button data-m="list">一覧</button> <button data-m="view">閲覧</button> <button data-m="edit">編集</button> <button data-wide id="wb">ワイド表示</button></nav><div id="list"></div><div id="view"></div><div id="edit">
+<p><label for="who">キャラクター</label><select id="who"></select> <button id="new">新規作成</button> <button id="dup">複製</button> <button id="del">削除</button></p>
+<h2>基礎情報</h2><div class="g" id="base"></div>
+<div id="rolebox"></div><h2>能力値</h2><button id="roll">ダイスを振る</button> <span id="choose"></span><div class="x"><table id="st"></table></div>
+<h2>状態</h2><div class="g" id="cond"></div><div id="bar"></div><p><button data-inf="-5">理性回復剤 −5</button> <button data-inf="-10">鉱石病抑制剤 −10</button> <button data-inf="-3">1日経過 −3</button> <button data-inf="d">簡易抑制剤（医療）1d2+1低下</button> <button data-inf="+1">侵食度 +1</button></p><div id="infmsg" role="status"></div><div id="der"></div>
+<h2>技能</h2><div id="lim"></div><div id="rollout" role="status"></div><div class="x"><table id="sk"></table></div>
+<h2>鉱石病判定・急性症状</h2><p><label>「状態」の侵食度を、上昇後の値として使うよ</label></p><div class="g" id="ol"></div><p><button id="olroll">鉱石病判定を振る</button> <button id="acute">急性症状を振る</button></p><div id="olout" role="status"></div>
+<h2>プロファイル</h2><div id="pfbox"></div><h2>ボイス</h2><div id="vobox"></div><h2>セッション履歴</h2><div id="sesbox"></div>
+<h2>出力と保存</h2>
+<p><button id="koma">ココフォリアのコマをコピー</button> <button id="save">保存データを書き出す</button> <button id="saveall">全員を書き出す</button> <button id="load">下の欄から追加で読み込む</button></p>
+<h3>きゃらしあたーとの連携</h3><p><button id="kzex">このキャラをきゃらしあたー用ZIPで書き出す</button> <button id="kzall">全員分</button></p><p><label>きゃらしあたーのZIPを読み込む（名簿に追加）　<input type="file" id="kzin" accept=".zip"></label></p><div id="kzmsg" role="status"></div>
+<h3>Googleドライブ</h3><p><button id="drv-login">Googleにログイン</button> <button id="drv-save">ドライブに保存</button> <button id="drv-load">ドライブから読み込む</button></p><div id="drv-user"></div><div id="drv-list"></div><div id="drv-msg" role="status"></div>
+<p class="sub">ログインはGoogleの画面で行うよ。このツールが触れるのは、自分で作ったファイルだけ（drive.file）。データは自分のDriveにしか送られないよ。</p>
+<textarea id="io" rows="6"></textarea><div id="msg" role="status"></div>
+</div></main><script>
+const $=q=>document.querySelector(q),KEY='ak-sheet';
+const DEF=()=>({role:'前衛',stage:'初回探索',exp:0,inf:0});
+let L=[],I=0,S;
+try{const d=JSON.parse(localStorage.getItem(KEY+'-list'));if(d){L=d.list;I=d.cur}else{const o=JSON.parse(localStorage.getItem(KEY));if(o)L=[o]}}catch(e){}
+if(!L?.length)L=[DEF()];L=L.map(x=>({...DEF(),...x}));I=Math.min(Math.max(I|0,0),L.length-1);S=L[I];
+const n=k=>+S[k]||0,keep=()=>{L[I]=S;try{localStorage.setItem(KEY+'-list',JSON.stringify({list:L,cur:I}))}catch(e){$('#msg').textContent='ブラウザに保存できなかったよ。全員を書き出して控えておいてね'}};
+const esc=v=>String(v??'').replace(/[&<"]/g,c=>({'&':'&amp;','<':'&lt;','"':'&quot;'}[c]));
+const inp=(k,type='text',d='')=>`<input type="${type}" data-k="${k}" ${type=='checkbox'?(S[k]?'checked':''):`value="${esc(S[k]??d)}"`}>`;
+const sel=(k,o)=>`<select data-k="${k}">${o.map(x=>`<option ${S[k]==x?'selected':''}>${x}</option>`).join('')}</select>`;
+const field=(l,h)=>`<div><label>${l}</label>${h}</div>`;
+const ROLES=['前衛','先鋒','狙撃','術師','重装','特殊','補助','医療'],HP=[8,6,5,5,10,5,5,5];
+const RANK=['欠落','普通','標準','優秀','卓越'],STG=['無症状','感染初期','感染中期','感染後期','デッドオアアライブ'];
+// [key,名前,ダイス個数,面,倍率,加算,評価しきい値]
+const ST=[['pr','物理耐性',2,3,10,0],['ar','アーツ耐性',1,3,10,0],['life','生理的耐性',0,0,0,0,[30,50,80,100]],
+['com','戦闘技術',3,6,5,0,[15,45,75,90]],['mob','戦場機動',3,6,5,0,[15,45,75,90]],['plan','戦術立案',3,6,5,0,[20,45,75,90]],['art','アーツ適正',3,6,5,0,[15,45,75,90]],['eff','努力',3,100,1,100]];
+// [分類,名前,初期値]
+const SK=[['武装','武装(1)',10],['武装','武装(2)',10],['武装','武装(3)',10],['治療','応急手当',30],['治療','救命治療',0],['治療','カウンセリング',0],
+...['対話','狡猾','威圧'].map(x=>['交渉',x,10]),...['隠密','聞き耳','目星','直感'].map(x=>['調査',x,10]),...['ストレングス','テクニック','ストレッチ'].map(x=>['運動',x,10]),
+...['科学','化学','物理学','地学','機械工学','電気工学','土木','考古学','水','火','雷','アーツ自由1','アーツ自由2','アーツ自由3'].map(x=>['アーツ',x,0]),
+...[1,2,3,4,5].map(i=>['一般教養','教養'+i,0])];
+const rank=(v,t)=>t.filter(x=>v>=x).length;
+function stat(k){if(k=='life')return stat('pr')+stat('ar')+10+n('m_life');
+ const pick=S.role=='重装'&&S['c_'+k]?10:0;return n('r_'+k)+n('m_'+k)+pick+(k=='mob'&&S.ac=='内臓機能不全'?-10:0)}
+function calc(){
+ const r=S.role,i=ROLES.indexOf(r),inf=n('inf'),d=[21,41,61,81].filter(x=>inf>=x).length;if((S.peak||0)<d)S.peak=d;
+ const max=HP[i]+n('hpmod'),cur=S.hp===undefined||S.hp===''?max:n('hp');
+ const mid={3:2,4:2,5:3,6:3,7:4,8:5,9:6,10:6}[Math.min(10,Math.max(3,max))];
+ const health=cur<=0?'瀕死':cur==1||(cur==2&&max>=8)?'重症':cur<=mid?'中等症':'健康';
+ const hurt=S.stage=='継続探索'?{中等症:1,重症:2}[health]||0:0;
+ const rk=k=>rank(stat(k),ST.find(x=>x[0]==k)[6]);
+ const dice={'0C移動マス':rk('mob'),物理攻撃:rk('com'),物理防御:[1,2,2,3,4][rk('life')],アーツ攻撃:rk('art')+d,アーツ防御:[1,2,2,3,4][rk('life')]};
+ if(r=='前衛'){dice.物理防御++;dice.物理攻撃+=[0,2,3][hurt];dice.アーツ攻撃+=[0,2,3][hurt]}
+ if(r=='先鋒')dice.物理防御++;if(r=='術師')dice.アーツ攻撃+=hurt?0:1;
+ if(r=='重装'){dice.物理防御++;dice.アーツ防御++}
+ return{r,d,max,cur,health,hurt,dice}}
+function skill([cat,name,init],c){
+ const r=c.r;let base=init,role=0,opt=0,dis=0;
+ if(name=='武装(1)'&&['前衛','先鋒','狙撃'].includes(r))role=20;
+ if(r=='先鋒'&&(['交渉','調査','運動'].includes(cat)||(['武装','一般教養'].includes(cat)&&S['nm_'+name])))role=20;
+ if(r=='特殊'&&cat=='調査')role=20;
+ if(r=='医療')role={応急手当:20,救命治療:30,カウンセリング:20}[name]||role;
+ if(S.opt==name){if(cat=='交渉')opt={補助:50,医療:20}[r]||0;if(cat=='アーツ'&&r=='術師')opt=30}
+ if(name=='対話'||name=='狡猾')dis=[0,0,0,-30,-40][c.d];
+ if(name=='威圧')dis=[0,0,0,30,40][c.d];
+ if(S['d_'+name]&&(cat=='調査'||cat=='運動'))dis=[0,-10,-20,-30,-40][c.d];
+ const inv=n('e_'+name)+n('s_'+name)+n('o_'+name),acq=cat=='アーツ'&&(inv>0||opt>0);if(acq)dis=[0,10,20,30,0][c.d];
+ const hl=['武装','治療','運動'].includes(cat)?(r=='前衛'?[0,-5,-10]:[0,-10,-20])[c.hurt]:0;
+ const raw=acq&&c.d==4?99:base+role+opt+dis+hl+inv+({末梢神経障害:-10,脳神経障害:-30}[S.ac]||0);
+ return{cat,name:S['nm_'+name]||name,id:name,role:role+opt,dis:dis+hl,v:Math.max(0,Math.min(90,raw-hl))+hl,over:raw>90,ex:Math.max(0,raw-90)}}
+const RT={前衛:['武器1つ追加（武装が1つ+20）／ボディーアーマー（物理防御ダイス+1）','中等症以下で攻撃ダイス+2（中等症）・+3（重症）。戦闘技能・運動技能の減少が半減（−10→−5、−20→−10）'],
+先鋒:['サバイバルキット（アーツ技能・治療とケア以外の全技能+20）／ボディーアーマー（物理防御ダイス+1）','戦闘に参加しているとCの回復+1（重複する）'],
+狙撃:['遠距離武器1つ追加（武装が1つ+20）','武装技能の物理攻撃で成功数が1以上なら成功数+1（中等症以下では適用されない）'],
+術師:['アーツ杖（アーツ攻撃ダイス+1／アーツ判定のクリティカルで侵食度上昇0／エラーは91〜95で0、96〜100のみ1d3）','取得するアーツ技能1つ+30。中等症以下でアーツ攻撃ダイス−1'],
+重装:['重盾（物理防御・アーツ防御ダイス+1）','戦闘技術・戦術立案・物理耐性・アーツ耐性のうち2種類に+10'],
+特殊:['潜入調査キット（調査技能すべて+20）','戦闘開始時に配置場所の指定を受けない／毎ターンの攻撃判定がC消費0から始まり、同ターン内で2・3・4と増える'],
+補助:['源石コート（アーツ判定のクリティカルで侵食度上昇0、エラー時は1d3に軽減）','交渉技能1つ+50／アーツ攻撃でヘルスを減らした後、次の自分のターンまで対象に選んだ効果を与える（詳細はルールブック18ページ）'],
+医療:['メディカルキット（応急手当・カウンセリング+20、救命治療+30）／簡易鉱石病抑制剤3個（範囲内のOPの侵食度を1d2+1低下）','交渉技能1つ+20／範囲内の味方のヘルスを回復できる。回復行動のC消費は毎ターン0から。鉱石病判定+10']};
+const RG={前衛:['Sx'],先鋒:['Sx'],重装:['S'],特殊:['Sxx'],術師:['.xx','Sxx','.xx'],狙撃:['.xx','Sxx','.xx'],補助:['xxx','Sxx','xxx'],医療:['xxx','Sxx','xxx']};
+const grid=g=>`<span class="rg" style="grid-template-columns:repeat(${g[0].length},20px)" role="img" aria-label="攻撃範囲">${g.join('').split('').map(ch=>`<i class="${ch=='S'?'s':ch=='x'?'x':''}"></i>`).join('')}</span>`;
+function radar(){const P=['戦闘技術','戦場機動','戦術立案','アーツ適正','生理的耐性'],K=['com','mob','plan','art','life'],R=70,pt=(i,r)=>[110+r*Math.cos((-90+72*i)*Math.PI/180),100+r*Math.sin((-90+72*i)*Math.PI/180)].map(x=>x.toFixed(1)).join(','),rv=K.map(k=>rank(stat(k),ST.find(x=>x[0]==k)[6]));
+ return`<svg viewBox="0 0 220 200" width="240" style="color:var(--t)" role="img" aria-label="能力評価レーダー">${[1,2,3,4].map(r=>`<polygon points="${P.map((_,i)=>pt(i,R*r/4)).join(' ')}" fill="none" stroke="var(--l)"/>`).join('')}<polygon points="${rv.map((v,i)=>pt(i,R*v/4)).join(' ')}" fill="rgba(255,192,0,.35)" stroke="var(--a)" stroke-width="2"/>${P.map((l,i)=>{const[x,y]=pt(i,R+14).split(',');return`<text x="${x}" y="${y}" font-size="10" text-anchor="middle" fill="currentColor">${l}</text>`}).join('')}</svg>`}
+function draw(){
+ const c=calc(),f=document.activeElement?.dataset?.k,dc=SK.filter(x=>['調査','運動'].includes(x[0])&&S['d_'+x[1]]).length;
+ $('#who').innerHTML=L.map((x,i)=>`<option value="${i}" ${i==I?'selected':''}>${esc(x.code||x.name||'名無し'+(i+1))}</option>`).join('');
+ $('#base').innerHTML=[['コードネーム','code'],['本名','name'],['性別','sex'],['出身地','from'],['誕生日','birth'],['種族','race'],['身長','height'],['PL名','pl']].map(([l,k])=>field(l,inp(k))).join('')
+  +field('年齢・発達段階',inp('age'))+field('戦闘経験',inp('history'))+field('役職',sel('role',ROLES))
+  +field('ランダム決定','<button data-roll="from">出身国をダイスで</button> <button data-roll="race">種族をダイスで</button>')
+  +field('立ち絵',`<input type="file" accept="image/*" id="img">${S.img?`<br><img src="${S.img}" alt="立ち絵" style="max-width:120px;max-height:160px">`:''}`)
+  +field('メモ',`<textarea data-k="memo" rows="3">${esc(S.memo)}</textarea>`);
+ {const o=ol();$('#ol').innerHTML=field('判定前の侵食度',inp('kb_b','number'))+field('その日の最初の侵食度',inp('kb_d','number'))+field('治療とケアの成功',sel('kb_h',['なし','応急手当成功(+1)','救命治療成功(+2)']))+field('医療OPが処置（判定値+10）',inp('kb_m','checkbox'))+`<div>${o?`判定値 ${o.tv}／ダイス ${o.dn}個`:'病期をまたいでいない'}</div>`}
+ const cnt=['pr','ar','com','plan'].filter(k=>S['c_'+k]).length,RD={前衛:'ヘルス8／武装+20／物理防御ダイス+1／中等症以下で攻撃ダイス+2・+3（継続探索）',先鋒:'ヘルス6／全技能+20（アーツ・治療を除く）／物理防御ダイス+1／C回復+1',狙撃:'ヘルス5／武装+20／健康時のみ攻撃成功数+1',術師:'ヘルス5／アーツ技能1つ+30／アーツ攻撃ダイス+1（中等症以下で相殺）',重装:'ヘルス10／物理・アーツ防御ダイス+1',特殊:'ヘルス5／調査技能+20／攻撃のC消費が0から',補助:'ヘルス5／交渉1つ+50／攻撃後に特殊効果を選ぶ',医療:'ヘルス5／応急手当・カウンセリング+20、救命治療+30／交渉1つ+20／回復のC消費が0から'};
+ $('#choose').textContent=(c.r=='重装'?`役職補正：4つから2つ選んで+10（選択中 ${cnt}/2）　`:'')+'自動で反映：'+RD[c.r];
+ $('#rolebox').innerHTML=`<div class="g2"><div><b>${c.r}</b>　攻撃範囲（右向き）${grid(RG[c.r])}<p>装備：${RT[c.r][0]}</p><p>特性：${RT[c.r][1]}</p></div>${radar()}</div>`;
+ $('#st').innerHTML='<tr><th>能力<th>出目<th>修正<th>役職補正<th>合計<th>評価'+ST.map(([k,l,q,,,,t])=>`<tr><td>${c.r=='重装'&&['pr','ar','com','plan'].includes(k)?`<input type="checkbox" data-k="c_${k}" ${S['c_'+k]?'checked':''} ${!S['c_'+k]&&cnt>=2?'disabled':''}>`:''}${l}<td>${q?inp('r_'+k,'number'):'自動'}<td>${inp('m_'+k,'number')}<td>${c.r=='重装'&&S['c_'+k]&&['pr','ar','com','plan'].includes(k)?'+10':''}<td><b class="v">${stat(k)}</b><td>${t?RANK[rank(stat(k),t)]:''}`).join('');
+ $('#cond').innerHTML=field('侵食度',inp('inf','number'))+field(`ヘルス現在値（最大${c.max}）`,inp('hp','number',c.max))+field('最大ヘルス修正',inp('hpmod','number'))+field('探索',sel('stage',['初回探索','継続探索']))+field('獲得した経験値（手動）',inp('exp','number'))+field('経験値の数え方（履歴の合計 '+sesSum()+'）',sel('xpm',['両方','手動入力','セッション履歴']))+field('急性症状',sel('ac',['なし','末梢神経障害','内臓機能不全','脳神経障害']));
+ $('#bar').innerHTML=STG.map((s,i)=>`<span class="${i==c.d?'on':''}">${s}</span>`).join('');
+ const trait={先鋒:'コスト回復量+1',術師:'アーツ技能の侵食度上昇を軽減',特殊:'毎ターン攻撃のC消費が0から始まる',補助:'攻撃成功で特殊効果。アーツ技能の侵食度上昇を軽減',医療:'ヘルス回復のC消費が毎ターン0から始まる'}[c.r]||'';
+ const hu=['中等症','重症'].includes(c.health);
+ $('#der').innerHTML=`ヘルス状態：<b>${c.health}</b>${S.stage=='初回探索'?'（初回探索中は補正なし）':''}　ダイス数：${Object.entries(c.dice).map(([k,v])=>k+' '+v).join(' / ')} / Cへの加算 ${c.r=='先鋒'?'1+1（先鋒特性）':1}（パーティのC＝全員の合計）${c.r=='狙撃'?'（攻撃成功1以上で成功数+1・'+(c.hurt?'今は無効':'健康時')+'）':''}<br>${trait}${hu?`<br><span class="w">アーツ技能の使用時：侵食度 +${c.health=='重症'?'1d6':'1d3'}</span>`:''}${n('inf')>=100?'<br><span class="w">昇華：周囲8マスに侵食度 3d6+3</span>':''}`;
+ const sum=(p,cats)=>SK.filter(x=>!cats||cats.includes(x[0])).reduce((a,x)=>a+n(p+x[1]),0);
+ $('#lim').innerHTML=[['努力値',sum('e_'),n('r_eff')+xp()],['戦闘技能点',sum('s_',['武装','治療']),n('r_com')],['探索技能点',sum('s_',['交渉','調査','運動','アーツ','一般教養']),n('r_plan')+n('r_art')]].map(([l,a,b])=>`<span class="${a>b?'w':''}">${l} ${a}/${b}${a>b?' 超過':''}</span>`).join('　')+(()=>{const ex=SK.filter(x=>x[0]=='アーツ').reduce((a,x)=>a+skill(x,c).ex,0);return ex?`　<b>アーツ超過分 ${ex}</b>（他のアーツ技能の獲得に回す）`:''})();
+ const canOpt=cat=>cat=='交渉'&&['補助','医療'].includes(c.r)||cat=='アーツ'&&c.r=='術師';
+ $('#sk').innerHTML='<tr><th>技能<th>値<th>努力値<th>技能点<th>その他<th>役職<th>補正<th>選択'+(c.d?`（侵食 ${dc}/3）`:'')+'<th>判定'+SK.map(x=>{const k=skill(x,c),[cat,id]=x;
+  const nm=/武装|自由|教養/.test(id)?`<input data-k="nm_${id}" value="${esc(S['nm_'+id])}" placeholder="${{教養1:'例：料理',教養2:'例：運転',教養3:'例：マッピング'}[id]||id}" size="10">`:id;
+  return`<tr><td>${nm}<td><b class="v ${k.over?'w':''}">${k.v}</b><td>${inp('e_'+id,'number')}<td>${inp('s_'+id,'number')}<td>${inp('o_'+id,'number')}<td>${k.role||''}<td>${k.dis||''}<td>${['調査','運動'].includes(cat)?`<label><input type="checkbox" data-k="d_${id}" ${S['d_'+id]?'checked':''} ${!S['d_'+id]&&dc>=3?'disabled':''}>侵食</label>`:''}${canOpt(cat)?`<label><input type="radio" name="opt" data-k="opt" value="${id}" ${S.opt==id?'checked':''}>役職</label>`:''}<td><button data-sk="${id}">振る</button>`}).join('');
+ drawExtra();
+ if(f)$(`[data-k="${f}"]`)?.focus()}
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset.k;if(!k)return;S[k]=t.type=='checkbox'?t.checked:t.value;
+ if(k=='role'){delete S.opt;delete S.hp}keep();setTimeout(draw)});
+$('#roll').onclick=()=>{ST.forEach(([k,,q,f,m,a])=>{if(!q)return;let s=0;for(let i=0;i<q;i++)s+=1+Math.floor(Math.random()*f);S['r_'+k]=s*m+a});keep();draw()};
+async function out(text,done){$('#io').value=text;try{await navigator.clipboard.writeText(text);$('#msg').textContent=done}catch(e){$('#io').select();$('#msg').textContent='下の欄を選択してコピーしてね'}}
+function komaJSON(x){const hs=withS(x,()=>{const q=calc();return{cur:q.cur,max:q.max,health:q.health,stage:S.stage,inf:n('inf'),ac:S.ac}});
+ return withS({...x,hp:'',stage:'初回探索'},()=>{const c=calc(),K=SK.map(q=>({q,k:skill(q,c)})),L=[],sec=(t,a)=>{if(a.length)L.push('###'+t,...a)},cat=t=>K.filter(r=>r.q[0]==t&&r.k.v>0),
+  lab=r=>r.q[0]=='武装'&&S['nm_'+r.q[1]]?'武装：'+S['nm_'+r.q[1]]:r.k.name,v0=k=>stat(k),pf=S.pf||{};
+  sec('ステータス',['life','com','mob','plan','art'].map(k=>`AD<=${v0(k)} 【${ST.find(y=>y[0]==k)[1]}】`));
+  L.push('###中毒/増悪','--WORSENING 【増悪】','--ADDICTION 【中毒】','###鉱石病判定','ORP100＠{侵食度}+D{DB}+T{JB}');
+  const w=cat('武装').filter(r=>r.q[1]=='武装(1)'||S['nm_'+r.q[1]]||n('e_'+r.q[1])+n('s_'+r.q[1])+n('o_'+r.q[1])>0);
+  sec('戦闘技能',[...w.map(r=>`(${c.dice.物理攻撃}+{DB})AB<=(${r.k.v}-{HEA}) 【物理攻撃判定〔${lab(r)}〕】`),`(${c.dice.物理防御}+{DB})AB<=(${v0('pr')}+{JB}) 【物理防御判定】`,`(${c.dice.アーツ防御}+{DB})AB<=(${v0('ar')}+{JB}) 【アーツ防御判定】`]);
+  sec('武装',w.map(r=>`AD<=(${r.k.v}-{HEA}) 【${lab(r)}】`));
+  sec('治療とケア',cat('治療').map(r=>`AD<=(${r.k.v}-{HEA}) 【${lab(r)}】`));
+  sec('交渉技能',cat('交渉').map(r=>`AD<=(${r.k.v}+{JB}) 【${lab(r)}】`));sec('調査技能',cat('調査').map(r=>`AD<=(${r.k.v}+{JB}) 【${lab(r)}】`));
+  sec('運動技能',cat('運動').map(r=>`AD<=(${r.k.v}-{HEA}) 【${lab(r)}】`));
+  sec('アーツ技能',cat('アーツ').flatMap(r=>[`AD<=(${r.k.v}+{JB}) 【${lab(r)}】`,`(${c.dice.アーツ攻撃}+{DB})AB<=(${r.k.v}+{JB}) 【アーツ攻撃判定〔${lab(r)}〕】`]));
+  sec('一般教養',cat('一般教養').map(r=>`AD<=(${r.k.v}+{JB}) 【${lab(r)}】`));
+  const sev=hs.max>=8?2:1,mid={3:2,4:2,5:3,6:3,7:4,8:5,9:6,10:6}[Math.min(10,Math.max(3,hs.max))],rg=(a,b)=>a==b?''+a:a+'〜'+b,
+   hurt=hs.stage=='継続探索'?({中等症:1,重症:2}[hs.health]||0):0,ac=({なし:0,末梢神経障害:1,内臓機能不全:1,脳神経障害:2}[hs.ac])||0;
+  const cmd=L.join('\n')+`\n\n\n\n=========================\n↑ チャットパレットはここまで ↑\n=========================\n###代入式\n\n//HEA=({中等症/重症}*${c.r=='前衛'?5:10})-{JB}\n//DB={ダイス補正}\n\n//JB={判定値補正}\n//ER=(({侵食度}-1)/20F*10)\n//ERD=(({侵食度}-1)/20F)\n//JOB=FALSE\n//対話B={侵食度}/61F/100U*30+{侵食度}/81F/100U*10\n//狡猾B={侵食度}/61F/100U*20\n//威圧B={侵食度}/61F/100U*30+{侵食度}/81F/100U*10\n//侵食度補正=(((({侵食度}-1)/20F)*10)-(((({侵食度}-1)/80F)*10)))\n//地学B=({侵食度}/21F/100U*10+{侵食度}/41F/100U*10+{侵食度}/61F/100U*10+{侵食度}/81F/100U*69)\n`;
+  const memo=`PL：${S.pl||''}\nCN：${S.code||''}\n役職：${c.r}\n中等症   ${rg(sev+1,mid)},　重症       ${rg(1,sev)}\n移動力　${c.dice['0C移動マス']}\n物理攻撃　${c.dice.物理攻撃}\n物理防御　${c.dice.物理防御}\nアーツ攻撃　${c.dice.アーツ攻撃-c.d} + 侵食度補正${c.d}\nアーツ防御　${c.dice.アーツ防御}`;
+  return{kind:'character',data:{name:S.code||S.name||'名無し',memo,initiative:v0('mob'),externalUrl:'',iconUrl:'',x:0,y:0,angle:0,width:13,height:13,active:true,secret:false,invisible:false,hideStatus:false,color:'',commands:cmd,
+   status:[{label:'ヘルス',value:hs.cur,max:hs.max},{label:'回復上限',value:0,max:hs.max},{label:'侵食度',value:hs.inf,max:99},{label:'中等症/重症',value:hurt,max:2},{label:'増悪/中毒',value:ac,max:2}],
+   params:[{label:'ダイス補正',value:'0'},{label:'判定値補正',value:'0'},...[['pr','物理耐性'],['ar','アーツ耐性'],['life','生理的耐性'],['com','戦闘技術'],['mob','戦場機動'],['plan','戦術立案'],['art','アーツ適正']].map(([k,l])=>({label:l,value:String(v0(k))}))],faces:[]}}})}
+$('#koma').onclick=()=>out(JSON.stringify(komaJSON(S)),'コピーしたよ。ココフォリアの盤面に貼り付けてね');
+$('#save').onclick=()=>out(JSON.stringify(S),'保存データをコピーしたよ');
+let armed=false;
+const disarm=()=>{armed=false;$('#del').textContent='削除'};
+function go(i){disarm();I=i;S=L[I];keep();$('#io').value='';$('#msg').textContent='';draw()}
+const add=(...a)=>{const at=L.length;L.push(...a.map(x=>({...DEF(),...x})));go(at)};
+$('#who').onchange=e=>go(+e.target.value);
+$('#new').onclick=()=>add({});
+$('#dup').onclick=()=>add({...S,code:(S.code||S.name||'名無し')+'のコピー'});
+$('#del').onclick=()=>{if(!armed){armed=true;$('#del').textContent='もう一度押すと削除';setTimeout(disarm,4000);return}L.splice(I,1);if(!L.length)L=[DEF()];go(Math.min(I,L.length-1))};
+$('#saveall').onclick=()=>out(JSON.stringify({list:L}),'全員分の保存データをコピーしたよ');
+$('#load').onclick=()=>{try{const d=JSON.parse($('#io').value),a=d.list||[d];if(!a.length||!a.every(x=>x?.role))throw 0;add(...a);$('#msg').textContent=a.length+'人を名簿に追加したよ'}catch(e){$('#msg').textContent='保存データの形式ではないみたい。書き出した文字列を丸ごと貼ってね'}};
+function ol(){const a=n('inf'),b=S.kb_b===undefined||S.kb_b===''?a:n('kb_b'),Bs=[20,40,60,80],B=Bs.find(x=>b<=x&&x<a);if(B===undefined)return null;
+ return{B,a,tv:[60,40,20,0][Bs.indexOf(B)]-(a-B)*5+(S.kb_m?10:0),dn:[1,2,2,3,4][rank(stat('life'),ST[2][6])]+({'応急手当成功(+1)':1,'救命治療成功(+2)':2}[S.kb_h]||0)}}
+$('#olroll').onclick=()=>{const o=ol(),m=$('#olout');if(!o){m.textContent='病期をまたいでいないので、鉱石病判定は不要だよ';return}
+ if(o.tv<=0){m.textContent=`判定値 ${o.tv}：自動失敗。侵食度 ${o.a} のまま病期が進行するよ`;return}
+ const r=Array.from({length:o.dn},()=>1+Math.floor(Math.random()*100)),ok=r.some(x=>x<=o.tv);
+ m.innerHTML=`判定値 ${o.tv}／ダイス${o.dn}個：${r.join(', ')} → <b>${ok?'成功：侵食度は '+o.B+' に戻る（急性症状なし）':'失敗：侵食度 '+o.a+'、病期が進行'}</b>`};
+$('#acute').onclick=()=>{const d=Math.abs(n('inf')-n('kb_d')),m=$('#olout');if(d<5){m.textContent=`1日の変化は ${d}。急性症状は生じないよ`;return}
+ const T={増悪:['末梢神経障害：全技能−10','内臓機能不全：戦場機動−10','精神症状：探索はダイス2個で悪い方／戦闘は攻撃ダイス−1（カウンセリングで治療可）'],中毒:['脳神経障害：全技能−30','多臓器不全：ヘルス最大値が半分（切り上げ）','急性精神症状：探索判定不可／戦闘はヘルス回復不可・攻撃成功数+1・攻撃ごとにヘルス−1']};
+ m.innerHTML=`1日の変化 ${d}<br>`+(d>=10?['増悪','中毒']:['増悪']).map(t=>{const k=Math.floor(Math.random()*3);return`<b>${t}</b>（1d3＝${k+1}）${T[t][k]}`}).join('<br>')};
+const FR='炎国,レム・ビリトン,クルビア,カジミエーシュ,カズデル,ラテラーノ,ヴィクトリア王国,シラクーザ,リターニア,イベリア,サーミ,イェラグ,シエスタ,ミノス,ヴィーヴィル連合,サルゴン,ボリバル,極東,エーギル,ウルサス'.split(','),
+RC='アスラン,アダクリス,アナティ,アヌーラ,イトラ,ウルサス,ヴァルポ,ヴイーヴル,エーギル,エラフィア,オニ,キャプリニー,麒麟,クランタ,コータス,サルカズ,サンクタ,サヴラ,ザラック,セラト,ドゥリン,ドラコ,ピロサ,フィディア,フェリーン,フォルテ,ペッロー,ペートラム,マンティコア,リーベリ,龍,ループス,レプロバ,ロボット'.split(',');
+document.addEventListener('click',e=>{const k=e.target.dataset?.roll;if(!k)return;const a=k=='from'?FR:RC;S[k]=a[Math.floor(Math.random()*a.length)];keep();draw()});
+document.addEventListener('change',e=>{if(e.target.id!='img'||!e.target.files[0])return;const im=new Image(),u=URL.createObjectURL(e.target.files[0]);
+ im.onload=()=>{const z=Math.min(1,480/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*z;cv.height=im.height*z;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);S.img=cv.toDataURL('image/webp',.8);URL.revokeObjectURL(u);keep();draw()};im.src=u});
+const dd=q=>1+Math.floor(Math.random()*q);
+function bump(v,msg){const a=n('inf'),fl=[0,21,41,61,81][S.peak||0],b=v<0?Math.max(Math.min(a,fl),a+v):Math.min(100,a+v);S.inf=b;keep();draw();return`${msg}（侵食度 ${a}→${b}${v<0&&a+v<fl?'：病期は戻らないので'+fl+'が下限':''}）`}
+document.addEventListener('click',e=>{const t=e.target,k=t.dataset?.sk,iv=t.dataset?.inf;
+ if(iv){let m;if(iv=='d')m=bump(-(dd(2)+1),'簡易鉱石病抑制剤');else if(iv=='-3'){S.rz=0;m=bump(-3,'1日経過');S.kb_d=S.inf;keep();draw()}
+  else if(iv=='-5'){S.rz=(S.rz||0)+1;m=bump(-5,'理性回復剤'+(S.rz>=3?'：1日に3回以上使用したので「増悪：精神症状」を発症':`（今日${S.rz}回目）`))}else m=bump(+iv,iv=='-10'?'鉱石病抑制剤':'侵食度上昇');$('#infmsg').textContent=m;return}
+ if(!k)return;const c=calc(),x=SK.find(q=>q[1]==k),sk=skill(x,c),v=sk.v,r=dd(100),cr=r<=10&&r<=v,er=r>=91&&r>v;let up=0;
+ if(x[0]=='アーツ'){if(cr&&c.r!='術師'&&c.r!='補助')up+=1;if(er)up+=c.r=='術師'?(r<=95?0:dd(3)):c.r=='補助'?dd(3):dd(6);if(c.health=='中等症')up+=dd(3);if(c.health=='重症')up+=dd(6)}
+ $('#rollout').textContent=`【${sk.name}】目標値 ${v}／出目 ${r} → ${cr?'クリティカル':er?'エラー':r<=v?'成功':'失敗'}`+(up?'　'+bump(up,'アーツ使用'):'')+(x[0]=='アーツ'&&n('inf')>=81?(()=>{const z=dd(100),i=n('inf');return`　昇華判定：出目 ${z}（侵食度 ${i}）→ ${z>=i?'昇華（死亡）':'生存'}`})():'')});
+let mode='list',wide=false;try{wide=localStorage.getItem('ak-wide')=='1'}catch(e){}
+function setWide(w){wide=w;$('main').classList.toggle('wide',w);$('#wb').textContent=w?'標準の幅に戻す':'ワイド表示';try{localStorage.setItem('ak-wide',w?'1':'0')}catch(e){}if(mode=='view')drawView()}
+const withS=(x,f)=>{const t=S;S=x;try{return f()}finally{S=t}};
+function show(m){mode=m;['list','view','edit'].forEach(x=>$('#'+x).hidden=x!=m);document.querySelectorAll('#nav button').forEach(b=>b.className=b.dataset.m==m?'on':'');if(m=='list')drawList();if(m=='view')drawView();scrollTo(0,0)}
+function drawList(){$('#list').innerHTML=`<div class="cards">${L.map((x,i)=>withS(x,()=>{const c=calc(),nm=x.code||x.name||'名無し'+(i+1);
+ return`<div class="card ${i==I?'cur':''}"><div class="pt">${x.img?`<img src="${x.img}" alt="${esc(nm)}">`:'<span>NO IMAGE</span>'}</div><b>${esc(nm)}</b><div>${x.role}／${esc(x.race||'種族未設定')}</div><div>${STG[c.d]}・ヘルス ${c.cur}/${c.max}</div><p><button data-open="${i}">閲覧</button> <button data-edit="${i}">編集</button></p></div>`})).join('')}<div class="card"><button data-newc>＋ 新規キャラ</button></div></div>`}
+const RGT={前衛:'自分＋前方1マス',先鋒:'自分＋前方1マス',重装:'自分のマスのみ',特殊:'自分＋前方2マス',術師:'前方2列×3行',狙撃:'前方2列×3行',補助:'3×3（自分は左端の中央）',医療:'3×3（自分は左端の中央）'};
+function drawView(){const c=calc(),nm=S.code||S.name||'名無し',sk=SK.map(x=>skill(x,c)).filter(k=>n('e_'+k.id)+n('s_'+k.id)+n('o_'+k.id)>0||k.role||S['nm_'+k.id]),cats=[...new Set(sk.map(k=>k.cat))],
+ kv=[['役職',S.role],['種族',S.race],['性別',S.sex],['年齢',S.age],['出身',S.from],['身長',S.height],['誕生日',S.birth],['PL',S.pl],['戦闘経験',S.history]].filter(x=>x[1]),
+ pk=c.r=='重装'?['pr','ar','com','plan'].filter(k=>S['c_'+k]).map(k=>ST.find(x=>x[0]==k)[1]).join('・'):'',pct=Math.max(0,Math.min(100,c.cur/c.max*100)),
+ P={st:`<section class="pn"><h3>ステータス</h3><div style="text-align:center">${radar()}</div>${ST.map(([k,l,,,,,t])=>{const v=stat(k);return`<div class="sr"><span>${l}</span><b>${v}</b><em>${t?RANK[rank(v,t)]:''}</em>${k!='eff'?`<i style="width:${Math.max(0,Math.min(100,v))}%"></i>`:''}</div>`}).join('')}</section>`,
+ dice:`<section class="pn"><h3>ダイス数</h3>${Object.entries(c.dice).map(([k,v])=>`<span class="ch">${k} ${v}</span>`).join('')}</section>`,
+ sk:`<section class="pn"><h3>技能</h3>${cats.length?cats.map(ct=>`<p><b>${ct}</b><br>${sk.filter(k=>k.cat==ct).map(k=>`<span class="ch">${esc(k.name)} <b>${k.v}</b></span>`).join('')}</p>`).join(''):'<p>取得した技能はまだないよ</p>'}</section>`,
+ role:`<section class="pn"><h3>役職：${c.r}</h3><p>攻撃範囲（右向き）　${grid(RG[c.r])}<br><span class="sub">${RGT[c.r]}</span></p><p><b>装備</b>　${RT[c.r][0]}</p><p><b>特性</b>　${RT[c.r][1]}</p>${pk?`<p>能力値+10：<b>${pk}</b></p>`:''}</section>`,
+ memo:S.memo?`<section class="pn"><h3>メモ</h3><p style="white-space:pre-wrap">${esc(S.memo)}</p></section>`:''},
+ cols=wide?[[P.st],[P.sk,P.dice],[P.role,P.memo]]:[[P.st,P.dice],[P.sk,P.role,P.memo]];
+ $('#view').innerHTML=`<div class="hd">${S.img?`<img class="pic" src="${S.img}" alt="${esc(nm)}">`:''}<div><h2 class="vt">${esc(nm)}</h2>${S.name?`<div class="sub">${esc(S.name)}</div>`:''}<dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+ <p><button data-edit="${I}">編集する</button> <button data-koma>ココフォリアのコマをコピー</button> <button data-back>一覧へ</button></p><div id="vmsg" role="status"></div></div></div>
+ <section class="pn" style="margin-top:14px"><h3>コンディション</h3><div class="cond"><div class="stg">${STG.map((x,i)=>`<span class="${i==c.d?'on':''}">${x.replace('デッドオアアライブ','デッドオア<wbr>アライブ')}</span>`).join('')}</div><div><p style="margin:0 0 6px">侵食度 <b>${n('inf')}</b>　ヘルス <b>${c.cur}/${c.max}</b>（${c.health}）</p><div class="hp"><i style="width:${pct}%"></i></div></div></div></section>
+ <div class="vg">${cols.map(cl=>`<div class="cl">${cl.join('')}</div>`).join('')}</div>${extraView()}`}
+document.addEventListener('click',e=>{const d=(e.target.closest?.('button')||e.target).dataset||{};
+ if(d.m)show(d.m);else if(d.wide!==undefined)setWide(!wide);else if(d.open!==undefined){go(+d.open);show('view')}else if(d.edit!==undefined){go(+d.edit);show('edit')}
+ else if(d.newc!==undefined){add({});show('edit')}else if(d.koma!==undefined){$('#koma').click();$('#vmsg').textContent='コピーしたよ。失敗したときは「編集」画面の下の欄からコピーできるよ'}else if(d.back!==undefined)show('list')
+ else if(d.sesadd!==undefined){(S.ses=S.ses||[]).push({});keep();draw()}else if(d.sesdel!==undefined){S.ses.splice(+d.sesdel,1);keep();draw()}});
+const VL='秘書任命,会話1,会話2,会話3,昇進後会話1,昇進後会話2,信頼上昇後会話1,信頼上昇後会話2,信頼上昇後会話3,放置,入職会話,経験値上昇,昇進1,昇進2,編成,隊長任命,作戦準備,戦闘開始,選択時1,選択時2,配置1,配置2,作戦中1,作戦中2,作戦中3,作戦中4,高難度作戦クリア,★3戦闘終了,★2以下戦闘終了,作戦失敗,基地配属,タッチ,信頼タッチ,挨拶'.split(',');
+const fm=t=>esc(t).replace(/《《(.+?)》》/g,'<span class="bd">$1</span>').replace(/\|([^|《\n]+)《([^》\n]+)》/g,'<ruby>$1<rt>$2</rt></ruby>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/~~(.+?)~~/g,'<i>$1</i>').replace(/%%(.+?)%%/g,'<s>$1</s>').replace(/__(.+?)__/g,'<u>$1</u>').replace(/\{\{(.+?)\}\}/g,'<span style="color:transparent">$1</span>').replace(/\[\[([^\]>]+)>(https?:\/\/[^\]\s]+)\]\]/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+const sesSum=()=>(S.ses||[]).reduce((a,r)=>a+(+r.xp||0),0),xp=()=>{const m=S.xpm||'両方';return m=='手動入力'?n('exp'):m=='セッション履歴'?sesSum():n('exp')+sesSum()};
+document.addEventListener('change',e=>{const p=e.target.dataset?.p;if(!p)return;const a=p.split('.');let o=S;for(let i=0;i<a.length-1;i++){const k=a[i];if(o[k]==null)o[k]=/^\d+$/.test(a[i+1])?[]:{};o=o[k]}o[a[a.length-1]]=e.target.value;keep();setTimeout(draw)});
+function drawExtra(){const pf=S.pf||{},vo=S.vo||{},ses=S.ses||[],ta=(p,l,v,r)=>`<div><label>${l}</label><textarea data-p="${p}" rows="${r}">${esc(v)}</textarea></div>`,ip=(p,l,v)=>`<div><label>${l}</label><input data-p="${p}" value="${esc(v)}"></div>`;
+ $('#pfbox').innerHTML=`<details><summary>文字装飾の書き方</summary><p>太字 **文字**／斜体 ~~文字~~／打消線 %%文字%%／下線 __文字__／ルビ |漢字《かんじ》／傍点 《《文字》》／透明 {{文字}}／リンク [[文字>https://…]]</p></details><div class="g1">${ip('pf.sp','専門',pf.sp)}${ta('pf.infs','鉱石病感染状況',pf.infs,2)}${ta('pf.hist','個人履歴',pf.hist,5)}${ta('pf.health','健康診断',pf.health,4)}${ip('pf.genshi','源石融合率（%）',pf.genshi)}${ip('pf.blood','血液中源石密度（u/L）',pf.blood)}${ta('pf.quote','担当医療スタッフのコメント',pf.quote,2)}${['d1','d2','d3','d4'].map((k,i)=>ta('pf.'+k,'第'+'一二三四'[i]+'資料',pf[k],4)).join('')}${ta('pf.promo','昇進記録',pf.promo,3)}${(pf.others||[]).map((e,i)=>ta('pf.others.'+i+'.text',e.title+'（取り込んだ項目）',e.text,3)).join('')}</div>`;
+ $('#vobox').innerHTML=`<details><summary>ボイスのセリフを入力（${VL.filter(l=>vo[l]).length}/${VL.length}）</summary><table>${VL.map(l=>`<tr><th>${l}<td><input data-p="vo.${l}" value="${esc(vo[l])}" style="width:100%">`).join('')}${(S.vx||[]).map((v,i)=>`<tr><th>${esc(v.title)}<td><input data-p="vx.${i}.text" value="${esc(v.text)}" style="width:100%">`).join('')}</table></details>`;
+ $('#sesbox').innerHTML=`<div class="x"><table><tr><th>No.<th>日付<th>タイトル<th>経験点<th>GM<th>参加者<th>${ses.map((r,i)=>`<tr><td>${i+1}<td><input type="date" data-p="ses.${i}.date" value="${esc(r.date)}"><td><input data-p="ses.${i}.title" value="${esc(r.title)}"><td><input type="number" data-p="ses.${i}.xp" value="${esc(r.xp)}" style="width:70px"><td><input data-p="ses.${i}.gm" value="${esc(r.gm)}"><td><input data-p="ses.${i}.pl" value="${esc(r.pl)}"><td><button data-sesdel="${i}">削除</button>`).join('')}</table></div><p><button data-sesadd>＋ 行を追加</button>　経験点の合計：<b>${sesSum()}</b></p>`}
+function extraView(){const pf=S.pf||{},vo=S.vo||{},ses=S.ses||[],L=(l,v)=>v?`<div>【${l}】　${fm(v)}</div>`:'',b=(t,h)=>h?`<h4 class="bar">${t}</h4>${h}`:'',T=v=>v?`<div class="fm">${fm(v)}</div>`:'',
+ base=[['コードネーム',S.code],['性別',S.sex],['戦闘経験',S.history],['出身地',S.from],['誕生日',S.birth],['種族',S.race],['身長',S.height],['専門',pf.sp]].map(([l,v])=>L(l,v)).join('')+(pf.infs?`<div>【鉱石病感染状況】</div>${T(pf.infs)}`:''),
+ abil=[['戦闘技術','com'],['戦場機動','mob'],['戦術立案','plan'],['アーツ適正','art'],['生理的耐性','life']].map(([l,k])=>`<div>【${l}】　${RANK[rank(stat(k),ST.find(x=>x[0]==k)[6])]}</div>`).join(''),
+ hl=T(pf.health)+L('源石融合率',pf.genshi?pf.genshi+' %':'')+L('血液中源石密度',pf.blood?pf.blood+' u/L':'')+(pf.quote?`<div class="fm">「${fm(pf.quote)}」<br>――担当医療スタッフ</div>`:''),
+ prof=b('基礎情報',base)+b('能力測定',abil)+b('個人履歴',T(pf.hist))+b('健康診断',hl)+['d1','d2','d3','d4'].map((k,i)=>b('第'+'一二三四'[i]+'資料',T(pf[k]))).join('')+b('昇進記録',T(pf.promo))+(pf.others||[]).map(e=>b(esc(e.title),T(e.text))).join(''),
+ vr=VL.filter(l=>vo[l]).map(l=>`<tr><th>${l}<td class="fm">${fm(vo[l])}`).join('')+(S.vx||[]).filter(v=>v.text).map(v=>`<tr><th>${esc(v.title)}<td class="fm">${fm(v.text)}`).join(''),
+ sr=ses.map((r,i)=>`<tr><td>${i+1}<td>${esc((r.date||'').replace(/-/g,'/'))}<td>${esc(r.title)}<td>${esc(r.xp)}<td>${esc(r.gm)}<td>${esc(r.pl)}`).join('');
+ return`<div class="vg" style="margin-top:12px"><div class="cl"><details class="pn" open><summary>プロファイル</summary>${prof}</details></div><div class="cl"><details class="pn"><summary>ボイス</summary>${vr?`<table>${vr}</table>`:'<p>未入力</p>'}</details><details class="pn"><summary>セッション履歴（経験点の合計 ${sesSum()}）</summary>${sr?`<table><tr><th>No.<th>日付<th>タイトル<th>経験点<th>GM<th>参加者${sr}</table>`:'<p>未記録</p>'}</details></div></div>`}
+
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})(),crc32=u=>{let c=~0;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return(~c)>>>0};
+function makeZip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+ for(const f of files){const nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length;
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint32(14,crc,true);lh.setUint32(18,sz,true);lh.setUint32(22,sz,true);lh.setUint16(26,nm.length,true);
+  parts.push(lh.buffer,nm,f.data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint32(16,crc,true);ch.setUint32(20,sz,true);ch.setUint32(24,sz,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+  cen.push(ch.buffer,nm);off+=30+nm.length+sz}
+ let cs=0;cen.forEach(x=>cs+=x.byteLength||x.length);
+ const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cen,e.buffer],{type:'application/zip'})}
+async function readZip(buf){const u=new Uint8Array(buf),dv=new DataView(buf),dec=new TextDecoder(),out={};let e=u.length-22;
+ while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('ZIPとして読めなかったよ');
+ const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);
+ for(let i=0;i<n;i++){const method=dv.getUint16(p+10,true),sz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true),name=dec.decode(u.subarray(p+46,p+46+nl));
+  if(method!==0)throw new Error('圧縮されたZIPには対応していないよ（きゃらしあたーで書き出したZIPを使ってね）');
+  const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);out[name]=u.slice(ds,ds+sz);p+=46+nl+xl+cl}
+ return out}
+const VK={'昇進1':'昇進Ⅰ','昇進2':'昇進Ⅱ','タッチ':'タッチ1','★3戦闘終了':'★3で戦闘終了'},VR=Object.fromEntries(Object.entries(VK).map(([a,b])=>[b,a])),
+BK={コードネーム:'code',性別:'sex',戦闘経験:'history',出身地:'from',誕生日:'birth',種族:'race',身長:'height',専門:'pf.sp',鉱石病感染状況:'pf.infs'},kuid=()=>Math.random().toString(36).slice(2,10);
+const d2b=u=>{const m=/^data:([^;]+);base64,(.*)$/.exec(u||'');if(!m)return null;const b=atob(m[2]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return{type:m[1],data:a}};
+function toK(x,i,files){const r=withS(x,()=>{const c=calc(),pf=S.pf||{},vo=S.vo||{},ln=a=>a.filter(([l,v])=>v).map(([l,v])=>`【${l}】　${v}`).join('\n'),E=[];
+ let base=ln([['コードネーム',S.code],['性別',S.sex],['戦闘経験',S.history],['出身地',S.from],['誕生日',S.birth],['種族',S.race],['身長',S.height],['専門',pf.sp]]);if(pf.infs)base+=(base?'\n':'')+`【鉱石病感染状況】\n${pf.infs}`;
+ E.push({title:'基礎情報',text:base},{title:'能力測定',text:[['戦闘技術','com'],['戦場機動','mob'],['戦術立案','plan'],['アーツ適正','art'],['生理的耐性','life']].map(([l,k])=>`【${l}】　${RANK[rank(stat(k),ST.find(y=>y[0]==k)[6])]}`).join('\n')});
+ if(pf.hist)E.push({title:'個人履歴',text:pf.hist});
+ const hl=[pf.health,pf.genshi?`【源石融合率】　${pf.genshi} %`:'',pf.blood?`【血液中源石密度】　${pf.blood} u/L`:'',pf.quote?`「${pf.quote}」\n――担当医療スタッフ`:''].filter(Boolean).join('\n');if(hl)E.push({title:'健康診断',text:hl});
+ ['d1','d2','d3','d4'].forEach((k,j)=>{if(pf[k])E.push({title:'第'+'一二三四'[j]+'資料',text:pf[k]})});if(pf.promo)E.push({title:'昇進記録',text:pf.promo});(pf.others||[]).forEach(e=>E.push({title:e.title,text:e.text}));
+ const V=[...VL.filter(l=>vo[l]).map(l=>({id:kuid(),title:VK[l]||l,text:vo[l],dur:0,audio:null})),...(S.vx||[]).map(v=>({id:kuid(),title:v.title,text:v.text,dur:0,audio:null}))];if(!V.length)V.push({id:kuid(),title:'秘書任命',text:'',dur:0,audio:null});
+ const {img,...rest}=S;if(!S.cid)S.cid=kuid();
+ return{img,o:{id:S.cid,name:S.code||S.name||'名無し',en:S.en||'',role:S.role,cv:S.cv||'',il:S.il||'',fmtv:2,img:null,img2:null,profile:E,voices:V,akTrpg:JSON.parse(JSON.stringify(rest))}}});
+ const b=d2b(r.img);if(b){const nm=`media/c${i}_img.${{'image/webp':'webp','image/png':'png','image/jpeg':'jpg'}[b.type]||'png'}`;files.push({name:nm,data:b.data});r.o.img=nm}return r.o}
+function buildK(list){const files=[],man={app:'voice-viewer',version:1,schemaVersion:1,chars:list.map((x,i)=>toK(x,i,files))};
+ files.unshift({name:'project.json',data:new TextEncoder().encode(JSON.stringify(man,null,1))});return makeZip(files)}
+async function saveZip(list,fn){const m=$('#kzmsg');let dl=null;try{dl=await window.claude?.use('downloads')}catch(e){}
+ if(!dl){m.textContent='この画面ではファイルを保存できないみたい。ブラウザで開き直してね';return}
+ try{await dl.save({filename:fn,data:buildK(list)});m.textContent='ZIPを書き出したよ（立ち絵は縮小版・ボイスの音声は含まれないよ）';keep()}catch(e){m.textContent=e&&e.code=='declined'?'書き出しをやめたよ':'書き出せなかったよ：'+(e&&e.message||e)}}
+$('#kzex').onclick=()=>saveZip([S],(S.code||S.name||'character').replace(/[\\/:*?"<>|]+/g,'_')+'_kyara_theater.zip');
+$('#kzall').onclick=()=>saveZip(L,'kyara_theater_'+L.length+'chars.zip');
+const bd=b=>new Promise(ok=>{if(!b)return ok(null);const im=new Image(),u=URL.createObjectURL(b);im.onload=()=>{const z=Math.min(1,480/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*z;cv.height=im.height*z;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);ok(cv.toDataURL('image/webp',.8))};im.onerror=()=>ok(null);im.src=u});
+const MIMEK={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif'};
+async function fromK(c,z){const o=c.akTrpg?{...DEF(),...c.akTrpg}:DEF(),pf={...(o.pf||{}),others:[]},put=(k,v)=>{if(k.startsWith('pf.'))pf[k.slice(3)]=v;else o[k]=v};
+ o.cid=c.id;o.code=c.name||o.code;o.en=c.en;o.cv=c.cv;o.il=c.il;if(ROLES.includes(c.role))o.role=c.role;
+ for(const p of c.profile||[]){const t=p.title||'',x=p.text||'';
+  if(t=='基礎情報'){let key=null,buf=[];const fl=()=>{if(key)put(key,buf.join('\n').trim());buf=[]};for(const l of x.split('\n')){const m=/^【(.+?)】\s*(.*)$/.exec(l);if(m){fl();key=BK[m[1]]||null;if(!key)pf.others.push({title:m[1],text:m[2]});buf=[m[2]]}else buf.push(l)}fl()}
+  else if(t=='能力測定');else if(t=='個人履歴')pf.hist=x;
+  else if(t=='健康診断'){const g=/【源石融合率】\s*(.*?)\s*%/.exec(x),bl=/【血液中源石密度】\s*(.*?)\s*u\/L/.exec(x),q=/「([\s\S]*?)」\s*\n?――担当医療スタッフ/.exec(x);pf.genshi=g?g[1]:'';pf.blood=bl?bl[1]:'';pf.quote=q?q[1]:'';pf.health=x.replace(/【源石融合率】.*\n?/,'').replace(/【血液中源石密度】.*\n?/,'').replace(/「[\s\S]*?」\s*\n?――担当医療スタッフ/,'').trim()}
+  else if(/^第[一二三四]資料$/.test(t))pf['d'+('一二三四'.indexOf(t[1])+1)]=x;else if(t=='昇進記録')pf.promo=x;else pf.others.push({title:t,text:x})}
+ o.pf=pf;o.vo={};o.vx=[];for(const v of c.voices||[]){const l=VR[v.title]||v.title;if(VL.includes(l))o.vo[l]=v.text||'';else if(v.text)o.vx.push({title:v.title,text:v.text})}
+ const ph=c.img||(c.outfits&&c.outfits[c.outfitCur||0]&&c.outfits[c.outfitCur||0].img);if(ph&&z[ph])o.img=await bd(new Blob([z[ph]],{type:MIMEK[ph.split('.').pop()]||''}))||o.img;
+ return o}
+$('#kzin').onchange=async e=>{const f=e.target.files[0],m=$('#kzmsg');e.target.value='';if(!f)return;
+ try{const z=await readZip(await f.arrayBuffer());if(!z['project.json'])throw new Error('project.json が見つからないよ');const man=JSON.parse(new TextDecoder().decode(z['project.json']));if(!man.chars||!man.chars.length)throw new Error('キャラが入っていないみたい');
+  const a=[];for(const c of man.chars)a.push(await fromK(c,z));add(...a);show('list');m.textContent=a.length+'人を名簿に追加したよ'}catch(err){m.textContent='読み込めなかったよ：'+err.message}};
+
+/* ---- Googleドライブ連携（drive.file のみ。https か localhost で開いたときだけ動く）----
+   設定：Google Cloud Console の OAuth クライアントで、このページのドメインを「承認済みのJavaScript生成元」に追加する。
+   きゃらしあたーと同じクライアントID・同じフォルダを使う。ただし保存するファイルは別名（きゃらしあたー側のZIPは上書きしない）。 */
+const GDRIVE_CLIENT_ID="953584223487-0nmlbp8vsrujjm5l3gi0b8go8fvbuaa1.apps.googleusercontent.com",GDRIVE_FOLDER="きゃらしあたー",GDRIVE_FILE="アークナイツTRPG_キャラシ.zip",GDRIVE_SCHEMA=1,API="https://www.googleapis.com/drive/v3/files";
+const DRV={ok:location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname),tok:null,exp:0,user:null,tc:null,wait:null,gis:null};
+DRV.st=()=>{try{return JSON.parse(localStorage.getItem('ak-drive'))||{}}catch(e){return{}}};
+DRV.setSt=q=>{const v={...DRV.st(),...q};try{localStorage.setItem('ak-drive',JSON.stringify(v))}catch(e){}return v};
+DRV.loadGis=()=>DRV.gis||(DRV.gis=new Promise((ok,ng)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return ok();const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=()=>ok();sc.onerror=()=>{DRV.gis=null;ng(new Error('Googleのログイン用スクリプトを読み込めなかったよ。この画面では使えないかも。自分のサイトに置いたページで試してね'))};document.head.append(sc)}));
+DRV.auth=(prompt='')=>new Promise((ok,ng)=>{if(!(window.google&&google.accounts&&google.accounts.oauth2)){DRV.loadGis().catch(()=>{});return ng(new Error('Googleの準備中だよ。少し待ってからもう一度押してね'))}
+ if(!DRV.tc)DRV.tc=google.accounts.oauth2.initTokenClient({client_id:GDRIVE_CLIENT_ID,scope:'https://www.googleapis.com/auth/drive.file',
+  callback:r=>{const w=DRV.wait;DRV.wait=null;if(!w)return;if(r.error||!r.access_token)w.ng(new Error('ログインできなかったよ：'+(r.error_description||r.error||'不明なエラー')));else{DRV.tok=r.access_token;DRV.exp=Date.now()+(Number(r.expires_in||3600)-60)*1000;w.ok(r.access_token)}},
+  error_callback:e=>{const w=DRV.wait;DRV.wait=null;if(!w)return;w.ng(new Error(e&&e.type==='popup_closed'?'ログインをやめたよ':e&&e.type==='popup_failed_to_open'?'ポップアップがブロックされたよ。許可してもう一度押してね':'ログインできなかったよ'))}});
+ DRV.wait={ok,ng};DRV.tc.requestAccessToken({prompt})});
+DRV.token=()=>DRV.tok&&Date.now()<DRV.exp?Promise.resolve(DRV.tok):DRV.auth('');
+DRV.api=async(url,init={})=>{for(let k=0;k<2;k++){const t=await DRV.token();let r;try{r=await fetch(url,{...init,headers:{...(init.headers||{}),Authorization:'Bearer '+t}})}catch(e){throw new Error('通信できなかったよ')}
+ if(r.status===401&&k===0){DRV.tok=null;DRV.exp=0;continue}
+ if(!r.ok){let m='';try{m=((await r.json()).error||{}).message||''}catch(_){}const e=new Error('Driveからエラーが返ったよ（'+r.status+(m?'：'+m:'')+'）');e.status=r.status;throw e}return r}};
+DRV.who=async()=>{try{DRV.user=(await(await DRV.api('https://www.googleapis.com/drive/v3/about?fields=user(displayName,emailAddress)')).json()).user||null}catch(_){DRV.user=null}};
+DRV.folder=async()=>{const st=DRV.st();if(st.folderId){try{const j=await(await DRV.api(API+'/'+st.folderId+'?fields=id,trashed')).json();if(!j.trashed)return st.folderId}catch(e){if(e.status!==404)throw e}}
+ const q=encodeURIComponent("name='"+GDRIVE_FOLDER+"' and mimeType='application/vnd.google-apps.folder' and 'root' in parents and trashed=false");
+ let id=((await(await DRV.api(API+'?q='+q+'&fields=files(id)&pageSize=1')).json()).files||[])[0];id=id&&id.id;
+ if(!id)id=(await(await DRV.api(API+'?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:GDRIVE_FOLDER,mimeType:'application/vnd.google-apps.folder'})})).json()).id;
+ DRV.setSt({folderId:id});return id};
+DRV.list=async()=>{const f=await DRV.folder(),q=encodeURIComponent("'"+f+"' in parents and trashed=false");return(await(await DRV.api(API+'?q='+q+'&orderBy='+encodeURIComponent('modifiedTime desc')+'&pageSize=100&fields='+encodeURIComponent('files(id,name,modifiedTime,size,appProperties)'))).json()).files||[]};
+DRV.upload=async(blob,name,fileId,folderId)=>{const meta={name,mimeType:'application/zip',appProperties:{app:'ak-trpg-sheet',schemaVersion:String(GDRIVE_SCHEMA)}};if(!fileId)meta.parents=[folderId];const b='ak'+kuid()+kuid();
+ const body=new Blob(['--'+b+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(meta)+'\r\n--'+b+'\r\nContent-Type: application/zip\r\n\r\n',blob,'\r\n--'+b+'--']);
+ return(await DRV.api('https://www.googleapis.com/upload/drive/v3/files'+(fileId?'/'+fileId:'')+'?uploadType=multipart&fields='+encodeURIComponent('id,name,modifiedTime,size'),{method:fileId?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body})).json()};
+const dm=t=>{$('#drv-msg').textContent=t},fmtD=t=>{try{return new Date(t).toLocaleString('ja-JP',{dateStyle:'medium',timeStyle:'short'})}catch(_){return t||''}},fmtS=n=>{n=Number(n)||0;return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'};
+const updUser=()=>{$('#drv-user').textContent=DRV.user?`ログイン中：${DRV.user.displayName||''}（${DRV.user.emailAddress||''}）`:''};
+async function drvSave(force){try{const st=DRV.st(),folder=await DRV.folder();let fid=st.fileId;
+  if(fid){let cur=null;try{cur=await(await DRV.api(API+'/'+fid+'?fields=id,modifiedTime,trashed')).json()}catch(e){if(e.status!==404)throw e}
+   if(!cur||cur.trashed)fid=null;else if(st.modifiedTime&&cur.modifiedTime!==st.modifiedTime&&!force){$('#drv-list').innerHTML=`<p>別の場所で更新されたみたい（${fmtD(cur.modifiedTime)}）。上書きすると、その更新は消えるよ。</p><button data-drvforce>それでも上書きする</button>`;dm('');return}}
+  $('#drv-list').innerHTML='';dm('保存中…');const r=await DRV.upload(buildK(L),GDRIVE_FILE,fid,folder);DRV.setSt({fileId:r.id,modifiedTime:r.modifiedTime});keep();dm(`ドライブに保存したよ（${L.length}人・${fmtD(r.modifiedTime)}）`)}catch(e){dm(e.message)}}
+async function importK(buf,replace){const z=await readZip(buf);if(!z['project.json'])throw new Error('project.json が見つからないよ');const man=JSON.parse(new TextDecoder().decode(z['project.json']));if(!man.chars||!man.chars.length)throw new Error('キャラが入っていないみたい');
+ const a=[];for(const c of man.chars)a.push(await fromK(c,z));if(replace){L=a.map(x=>({...DEF(),...x}));I=0;S=L[0];keep();draw()}else add(...a);show('list');return a.length}
+$('#drv-login').onclick=async()=>{try{await DRV.auth('');await DRV.who();updUser();dm('ログインしたよ')}catch(e){dm(e.message)}};
+$('#drv-save').onclick=()=>drvSave(false);
+$('#drv-load').onclick=async()=>{try{dm('一覧を取得中…');const fs=(await DRV.list()).filter(f=>/\.zip$/i.test(f.name));if(!fs.length){$('#drv-list').innerHTML='';dm('フォルダにZIPが見つからないよ');return}
+  $('#drv-list').innerHTML='<table>'+fs.map(f=>{const own=f.name===GDRIVE_FILE,kt=f.appProperties&&f.appProperties.app==='kyara-theater';return`<tr><td>${esc(f.name)}${kt?'（きゃらしあたー）':own?'（このツール）':''}<td>${fmtD(f.modifiedTime)}<td>${fmtS(f.size)}<td><button data-drvid="${f.id}">追加で読み込む</button>${own?` <button data-drvid="${f.id}" data-rep>置き換えて読み込む</button>`:''}`}).join('')+'</table>';dm('読み込むファイルを選んでね。きゃらしあたーのファイルからは、プロフィール・ボイスの文字・立ち絵（縮小）だけ取り込むよ')}catch(e){dm(e.message)}};
+$('#drv-list').onclick=async e=>{const t=e.target,d=t.dataset||{};if(d.drvforce!==undefined)return drvSave(true);if(!d.drvid)return;
+ if(d.rep!==undefined&&!t.dataset.arm){t.dataset.arm='1';t.textContent='もう一度押すと、いまの名簿を置き換える';setTimeout(()=>{delete t.dataset.arm;t.textContent='置き換えて読み込む'},4000);return}
+ try{dm('読み込み中…');const buf=await(await DRV.api(API+'/'+d.drvid+'?alt=media')).arrayBuffer();const k=await importK(buf,d.rep!==undefined);$('#drv-list').innerHTML='';dm(k+'人を'+(d.rep!==undefined?'置き換えで':'追加で')+'読み込んだよ');if(d.rep===undefined)DRV.setSt({});}catch(err){dm(err.message)}};
+if(!DRV.ok){['drv-login','drv-save','drv-load'].forEach(i=>$('#'+i).disabled=true);dm('https のページか localhost で開いたときだけ使えるよ（ファイルを直接開いた場合は使えないよ）')}
+else if(GDRIVE_CLIENT_ID)DRV.loadGis().catch(()=>{});
+setWide(wide);draw();show('list');
+</script></html>
